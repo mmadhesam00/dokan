@@ -1,0 +1,894 @@
+﻿
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17100b">
+<title>دُکّانِ قَهوِه‌ فُروشی</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #17100b;
+  --panel: #21170f;
+  --cream: #ead1ad;
+  --gold: #bd8b51;
+  --muted: #b99b78;
+  --line: rgba(218,177,126,.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: "Vazirmatn", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* هدر و لوگو */
+
+.topbar {
+  position: absolute;
+  z-index: 100;
+  top: 18px;
+  left: 3%;
+  width: 94%;
+  min-height: 70px;
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(18,12,8,.78);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Amiri", serif;
+  font-size: clamp(20px, 2.5vw, 30px);
+  white-space: nowrap;
+}
+
+.brand-mark {
+  font-size: 25px;
+  animation: cupGlow 3s ease-in-out infinite;
+}
+
+.brand-name {
+  background: linear-gradient(90deg,#f7e4c6,#bd8b51,#fff1d8,#f7e4c6);
+  background-size: 250% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 250% center; }
+}
+
+@keyframes cupGlow {
+  0%,100% { filter: drop-shadow(0 0 2px rgba(189,139,81,.2)); }
+  50% { filter: drop-shadow(0 0 9px rgba(189,139,81,.75)); }
+}
+
+/* منوی سه خط */
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(234,209,173,.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.menu-toggle:hover {
+  background: rgba(189,139,81,.2);
+  transform: scale(1.04);
+}
+
+.menu-toggle span {
+  width: 20px;
+  height: 2px;
+  border-radius: 5px;
+  background: var(--cream);
+  transition: .3s;
+}
+
+.menu-toggle.active span:first-child {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.menu-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 210px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(24,16,10,.97);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: .3s ease;
+}
+
+.menu-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-dropdown a {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: .25s;
+}
+
+.menu-dropdown a:hover {
+  background: rgba(189,139,81,.13);
+  color: #fff;
+}
+
+/* هیرو */
+
+.hero {
+  min-height: 520px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 130px 7% 65px;
+  background:
+    linear-gradient(0deg,#17100b 0%,rgba(23,16,11,.25) 65%,rgba(23,16,11,.35)),
+    url("coffee-hero.jpg") center / cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,transparent 5%,rgba(0,0,0,.32) 100%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  animation: heroEnter 1s ease both;
+}
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+  font-family: "Amiri", serif;
+  font-size: clamp(32px,5vw,54px);
+  line-height: 1.6;
+  color: #f2dfc2;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: #d0ad82;
+  font-size: 15px;
+}
+
+.small-rule {
+  width: 75px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px auto 0;
+  border-radius: 5px;
+  box-shadow: 0 0 12px rgba(189,139,81,.4);
+}
+
+/* بخش منو */
+
+.menu {
+  padding: 15px 6% 85px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(107,69,39,.15),transparent 60%),
+    var(--bg);
+}
+
+.section-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-title span {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  opacity: .7;
+}
+
+.section-title h2 {
+  font-family: "Amiri", serif;
+  font-size: 38px;
+  font-weight: 400;
+}
+
+/* تب‌های دسته‌بندی */
+
+.menu-tabs {
+  max-width: 510px;
+  margin: 0 auto 28px;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+}
+
+.tab-button {
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 12px 8px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.tab-button:hover {
+  color: var(--cream);
+  background: rgba(189,139,81,.08);
+}
+
+.tab-button.active {
+  color: #21170f;
+  background: linear-gradient(135deg,#d8b27e,#ad7842);
+  box-shadow: 0 4px 14px rgba(189,139,81,.18);
+}
+
+/* محتوای تب‌ها */
+
+.menu-panel {
+  display: none;
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: panelEnter .35s ease both;
+}
+
+.menu-panel.active {
+  display: block;
+}
+
+@keyframes panelEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+/* کارت محصولات */
+
+.menu-item {
+  min-height: 76px;
+  padding: 13px 17px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255,255,255,.025);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: border-color .3s, background .3s, transform .3s;
+}
+
+.menu-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(189,139,81,.55);
+  background: rgba(189,139,81,.07);
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.item-english {
+  font-size: 10px;
+  color: #b58c60;
+  direction: ltr;
+  text-align: right;
+  letter-spacing: .35px;
+  font-family: Arial, sans-serif;
+}
+
+.item-price {
+  color: #d6a568;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ورود کارت‌ها هنگام اسکرول */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* فوتر */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 20px 22px;
+  text-align: center;
+  background: #130d09;
+}
+
+.footer-title {
+  font-family: "Amiri", serif;
+  font-size: 25px;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 auto 20px;
+}
+
+.footer-link {
+  min-height: 42px;
+  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: .25s ease;
+}
+
+.footer-link svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+
+.footer-link:hover {
+  color: var(--cream);
+  border-color: var(--gold);
+  background: rgba(189,139,81,.08);
+  transform: translateY(-2px);
+}
+
+.footer-copy {
+  padding-top: 15px;
+  border-top: 1px solid rgba(218,177,126,.1);
+  color: #92775b;
+  font-size: 11px;
+}
+
+/* موبایل */
+
+@media(max-width:700px) {
+  .topbar {
+    top: 10px;
+    min-height: 62px;
+    padding: 8px 12px;
+    border-radius: 16px;
+  }
+
+  .brand {
+    font-size: 19px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero {
+    min-height: 450px;
+    padding: 210px 7% 55px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .menu {
+    padding: 12px 5% 55px;
+  }
+
+  .section-title {
+    margin-bottom: 22px;
+    gap: 13px;
+  }
+
+  .section-title h2 {
+    font-size: 33px;
+  }
+
+  .section-title span {
+    width: 38px;
+  }
+
+  .menu-tabs {
+    gap: 4px;
+    padding: 5px;
+    margin-bottom: 20px;
+  }
+
+  .tab-button {
+    padding: 11px 4px;
+    font-size: 12px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .menu-item {
+    min-height: 67px;
+    padding: 12px 14px;
+  }
+
+  .item-name {
+    font-size: 13px;
+  }
+
+  .item-price {
+    font-size: 13px;
+  }
+
+  .footer-links {
+    gap: 8px;
+  }
+
+  .footer-link {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="#about" class="brand">
+    <span class="brand-mark">☕</span>
+    <span class="brand-name">دُکّانِ قَهوِه‌ فُروشی</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="menu-dropdown" id="menuDropdown">
+    <a href="#menu">منوی ما</a>
+    <a href="#about">درباره ما</a>
+    <a href="#contact">تماس با ما</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="about">
+    <div class="hero-copy">
+      <h1>اینجا با ما، حالِ دلت خوبه!</h1>
+      <p>یه فنجون قهوه، یه حالِ خوب</p>
+      <div class="small-rule"></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+
+    <div class="section-title">
+      <span></span>
+      <h2>منوی ما</h2>
+      <span></span>
+    </div>
+
+    <div class="menu-tabs" role="tablist" aria-label="دسته‌بندی منو">
+      <button class="tab-button active" role="tab" aria-selected="true" data-tab="hot">نوشیدنی گرم</button>
+      <button class="tab-button" role="tab" aria-selected="false" data-tab="cold">نوشیدنی سرد</button>
+      <button class="tab-button" role="tab" aria-selected="false" data-tab="shake">میلک‌شیک</button>
+    </div>
+
+    <!-- نوشیدنی گرم -->
+    <div class="menu-panel active" id="hot" role="tabpanel">
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">اسپرسو سینگل</span><span class="item-english">Single Espresso</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">اسپرسو دبل</span><span class="item-english">Double Espresso</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آمریکانو سینگل</span><span class="item-english">Single Americano</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آمریکانو دبل</span><span class="item-english">Double Americano</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">لاته سینگل</span><span class="item-english">Single Latte</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">لاته دبل</span><span class="item-english">Double Latte</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">کاپوچینو</span><span class="item-english">Cappuccino</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">کورتادو</span><span class="item-english">Cortado</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">کارامل ماکیاتو</span><span class="item-english">Caramel Macchiato</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">موکا</span><span class="item-english">Mocha</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">قهوه ترک</span><span class="item-english">Turkish Coffee</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">قهوه یونانی</span><span class="item-english">Greek Coffee</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">هات چاکلت</span><span class="item-english">Hot Chocolate</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">چای ماسالا</span><span class="item-english">Masala Chai</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">چای کرک</span><span class="item-english">Karak Tea</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">نسکافه</span><span class="item-english">Nescafe</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">شیرکاکائو</span><span class="item-english">Chocolate Milk</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- نوشیدنی سرد -->
+    <div class="menu-panel" id="cold" role="tabpanel">
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آیس آمریکانو سینگل</span><span class="item-english">Single Iced Americano</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آیس آمریکانو دبل</span><span class="item-english">Double Iced Americano</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آیس لاته سینگل</span><span class="item-english">Single Iced Latte</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آیس لاته دبل</span><span class="item-english">Double Iced Latte</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آیس کارامل ماکیاتو</span><span class="item-english">Iced Caramel Macchiato</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">آیس موکا</span><span class="item-english">Iced Mocha</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">کلدبرو</span><span class="item-english">Cold Brew</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- میلک شیک -->
+    <div class="menu-panel" id="shake" role="tabpanel">
+      <div class="menu-grid">
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">شیک وانیل</span><span class="item-english">Vanilla Milkshake</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">شیک شکلات</span><span class="item-english">Chocolate Milkshake</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">شیک نوتلا</span><span class="item-english">Nutella Milkshake</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">شیک کره بادام زمینی</span><span class="item-english">Peanut Butter Milkshake</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+        <div class="menu-item reveal">
+          <div class="item-info"><span class="item-name">شیک کره بیسکویت</span><span class="item-english">Biscoff Milkshake</span></div>
+          <span class="item-price">---</span>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer id="contact">
+
+  <div class="footer-title">دُکّانِ قَهوِه‌ فُروشی</div>
+
+  <div class="footer-links">
+
+    <a class="footer-link" href="https://maps.google.com/?q=مسجد+جامع+یزد" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </svg>
+      یزد، مسجد جامع، بازار رباطوک
+    </a>
+
+    <a class="footer-link" href="tel:09126020887">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.2 10a16 16 0 0 0 6 6l1.6-1.8a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.5 2Z"/>
+      </svg>
+      0912-602-0887
+    </a>
+
+    <a class="footer-link" href="https://instagram.com/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M17.5 6.5h.01"/>
+      </svg>
+      instagram
+    </a>
+
+  </div>
+
+  <div class="footer-copy">
+    ❤️ طراحی شده با عشق
+ ❤️  </div>
+
+</footer>
+
+<script>
+/* منوی سه خط */
+const menuToggle = document.getElementById("menuToggle");
+const menuDropdown = document.getElementById("menuDropdown");
+
+function closeMenu() {
+  menuToggle.classList.remove("active");
+  menuDropdown.classList.remove("show");
+  menuToggle.setAttribute("aria-expanded", "false");
+}
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuDropdown.classList.toggle("show");
+  menuToggle.classList.toggle("active", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+menuDropdown.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("click", event => {
+  if (!menuToggle.contains(event.target) &&
+      !menuDropdown.contains(event.target)) {
+    closeMenu();
+  }
+});
+
+/* تعویض تب‌های دسته‌بندی */
+const tabButtons = document.querySelectorAll(".tab-button");
+const menuPanels = document.querySelectorAll(".menu-panel");
+
+function showTab(tabId) {
+  tabButtons.forEach(button => {
+    const selected = button.dataset.tab === tabId;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-selected", String(selected));
+  });
+
+  menuPanels.forEach(panel => {
+    panel.classList.toggle("active", panel.id === tabId);
+  });
+
+  observeCards();
+}
+
+tabButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    showTab(button.dataset.tab);
+  });
+});
+
+/* نمایش نرم کارت‌ها هنگام اسکرول */
+let revealObserver;
+
+function observeCards() {
+  if (revealObserver) revealObserver.disconnect();
+
+  const visibleCards = document.querySelectorAll(
+    ".menu-panel.active .reveal:not(.visible)"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    visibleCards.forEach(card => card.classList.add("visible"));
+    return;
+  }
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -20px 0px"
+  });
+
+  visibleCards.forEach(card => revealObserver.observe(card));
+}
+
+observeCards();
+</script>
+
+</body>
+</html>
